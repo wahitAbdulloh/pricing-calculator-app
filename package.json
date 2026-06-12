@@ -1,0 +1,13 @@
+{
+  "name": "pricing-calculator-app",
+  "version": "1.0.0",
+  "description": "Professional pricing calculator for agencies and freelancers",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 3000"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

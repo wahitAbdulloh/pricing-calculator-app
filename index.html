@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agency & Freelancer Project Pricing Calculator</title>
+  <meta name="description" content="Calculate professional project estimates for Web Development, Mobile Apps, and Consulting. Get instant cost breakdowns and timelines.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="shortcut icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">Project Pricing Calculator</h1>
+      <p class="app-subtitle">Estimate your development and consulting projects with professional cost breakdowns and timelines.</p>
+    </header>
+
+    <main class="calculator-grid">
+      
+      <!-- Wizard (Step by Step Selection) -->
+      <section class="wizard-card" aria-label="Calculator wizard steps">
+        <div class="progress-container">
+          <div class="progress-header">
+            <span id="step-number-text">Step 1 of 6</span>
+            <span id="step-name-text">Service Type</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progress-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <form id="calculator-form" onsubmit="event.preventDefault();">
+          
+          <!-- Step 1: Service Selection -->
+          <div id="step-1" class="step-content active">
+            <h2 class="step-title">Select Service Type</h2>
+            <p class="step-description">Choose the primary service you require for your project.</p>
+            <div class="options-grid">
+              <label class="option-card" for="service-web">
+                <input type="radio" name="service" id="service-web" value="webDev" checked>
+                <div class="option-icon">💻</div>
+                <div class="option-label">Web Development</div>
+                <div class="option-desc">Websites, custom web applications, SaaS, and landing pages.</div>
+              </label>
+
+              <label class="option-card" for="service-mobile">
+                <input type="radio" name="service" id="service-mobile" value="mobileDev">
+                <div class="option-icon">📱</div>
+                <div class="option-label">Mobile Development</div>
+                <div class="option-desc">Native or cross-platform iOS and Android mobile apps.</div>
+              </label>
+
+              <label class="option-card" for="service-consulting">
+                <input type="radio" name="service" id="service-consulting" value="consulting">
+                <div class="option-icon">🧠</div>
+                <div class="option-label">Consulting & Strategy</div>
+                <div class="option-desc">Process audits, tech architecture, growth roadmap, and team training.</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Complexity Selection -->
+          <div id="step-2" class="step-content">
+            <h2 class="step-title">Project Complexity</h2>
+            <p class="step-description">Define the size, scope, and technical depth of the work.</p>
+            <div class="options-grid">
+              <label class="option-card" for="comp-simple">
+                <input type="radio" name="complexity" id="comp-simple" value="simple" checked>
+                <div class="option-label">Simple</div>
+                <div class="option-desc">Straightforward scope, standard layout, basic business logic.</div>
+              </label>
+
+              <label class="option-card" for="comp-medium">
+                <input type="radio" name="complexity" id="comp-medium" value="medium">
+                <div class="option-label">Medium</div>
+                <div class="option-desc">Custom components, multi-page architectures, common integrations.</div>
+              </label>
+
+              <label class="option-card" for="comp-complex">
+                <input type="radio" name="complexity" id="comp-complex" value="complex">
+                <div class="option-label">Complex</div>
+                <div class="option-desc">Advanced databases, custom APIs, highly custom designs and dashboards.</div>
+              </label>
+
+              <label class="option-card" for="comp-enterprise">
+                <input type="radio" name="complexity" id="comp-enterprise" value="enterprise">
+                <div class="option-label">Enterprise</div>
+                <div class="option-desc">Highest level security, major scale, extensive custom engineering.</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Features (Dynamic checkboxes populate here) -->
+          <div id="step-3" class="step-content">
+            <h2 class="step-title">Additional Features</h2>
+            <p class="step-description">Add extra capabilities and functional blocks to your scope.</p>
+            <div id="features-grid" class="options-grid">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Step 4: Revisions Selection -->
+          <div id="step-4" class="step-content">
+            <h2 class="step-title">Included Revisions</h2>
+            <p class="step-description">How many iterations of design and layout changes are requested?</p>
+            <div class="revisions-container">
+              <button type="button" class="revisions-btn" id="rev-decrement" aria-label="Decrease revisions">—</button>
+              <span class="revisions-val" id="revisions-display">2</span>
+              <button type="button" class="revisions-btn" id="rev-increment" aria-label="Increase revisions">+</button>
+            </div>
+            <p class="revisions-extra-info">
+              💡 <strong>2 revisions</strong> are included as standard. Additional revisions cost <strong>$150</strong> each.
+            </p>
+          </div>
+
+          <!-- Step 5: Urgency / Timeline Selection -->
+          <div id="step-5" class="step-content">
+            <h2 class="step-title">Urgency & Timeline</h2>
+            <p class="step-description">Do you need this delivered on an expedited timeframe?</p>
+            <div class="options-grid">
+              <label class="option-card" for="urgency-standard">
+                <input type="radio" name="urgency" id="urgency-standard" value="standard" checked>
+                <div class="option-label">Standard</div>
+                <div class="option-desc">Standard project velocity and ordinary roadmap scheduling.</div>
+                <div class="option-price-tag">Normal Rate</div>
+              </label>
+
+              <label class="option-card" for="urgency-accelerated">
+                <input type="radio" name="urgency" id="urgency-accelerated" value="accelerated">
+                <div class="option-label">Accelerated</div>
+                <div class="option-desc">Priority delivery, scheduling adjustments to reduce delivery time.</div>
+                <div class="option-price-tag">+25% Rate Modifier</div>
+              </label>
+
+              <label class="option-card" for="urgency-rush">
+                <input type="radio" name="urgency" id="urgency-rush" value="rush">
+                <div class="option-label">Rush Job</div>
+                <div class="option-desc">Maximum speed priority, weekend work, saves up to 50% project duration.</div>
+                <div class="option-price-tag">+50% Rate Modifier</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 6: Maintenance Support Plan -->
+          <div id="step-6" class="step-content">
+            <h2 class="step-title">Maintenance & Support</h2>
+            <p class="step-description">Secure ongoing maintenance, hosting, updates, and SLA support.</p>
+            <div class="options-grid">
+              <label class="option-card" for="maint-none">
+                <input type="radio" name="maintenance" id="maint-none" value="none" checked>
+                <div class="option-label">None</div>
+                <div class="option-desc">Deliver and hand off files. No ongoing support or engineering cycles.</div>
+                <div class="option-price-tag">$0 / month</div>
+              </label>
+
+              <label class="option-card" for="maint-basic">
+                <input type="radio" name="maintenance" id="maint-basic" value="basic">
+                <div class="option-label">Basic SLA</div>
+                <div class="option-desc">Updates, minor bug fixes, uptime checks, and backup cycles.</div>
+                <div class="option-price-tag">$99 / month</div>
+              </label>
+
+              <label class="option-card" for="maint-premium">
+                <input type="radio" name="maintenance" id="maint-premium" value="premium">
+                <div class="option-label">Premium Support</div>
+                <div class="option-desc">Priority response, technical updates, dedicated development hours.</div>
+                <div class="option-price-tag">$299 / month</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Navigation buttons -->
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-secondary" id="btn-back" disabled>Back</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Next</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Sidebar Output Panel -->
+      <section class="result-card" aria-label="Calculation results panel">
+        <div class="result-title">
+          <span>Quote Summary</span>
+          <span class="service-badge" id="badge-service-name">Web Development</span>
+        </div>
+
+        <div id="result-configured" class="result-display">
+          
+          <div class="price-range-container">
+            <div class="price-range-label">Estimated Price Range</div>
+            <div class="price-range-val" id="price-range-display">$0 - $0</div>
+            <div class="timeline-est" id="timeline-display">Timeline: 2 - 4 weeks</div>
+          </div>
+
+          <div class="breakdown-section">
+            <h3 class="breakdown-title">Estimated Cost Breakdown</h3>
+            <div class="breakdown-row">
+              <span>Design (20%)</span>
+              <span id="breakdown-design">$0 - $0</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Development (50%)</span>
+              <span id="breakdown-dev">$0 - $0</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Quality Assurance (15%)</span>
+              <span id="breakdown-qa">$0 - $0</span>
+            </div>
+            <div class="breakdown-row">
+              <span>Project Management (15%)</span>
+              <span id="breakdown-pm">$0 - $0</span>
+            </div>
+            
+            <div class="breakdown-row total-row">
+              <span>Subtotal</span>
+              <span id="display-subtotal">$0 - $0</span>
+            </div>
+            
+            <div id="tax-row" class="breakdown-row" style="display: none;">
+              <span>Tax (7%)</span>
+              <span id="display-tax">$0 - $0</span>
+            </div>
+
+            <div id="maintenance-row" class="breakdown-row monthly-row" style="display: none;">
+              <span>Ongoing Support</span>
+              <span id="display-maintenance">$0 / mo</span>
+            </div>
+          </div>
+
+          <!-- Tax Calculation Toggle -->
+          <div class="tax-container">
+            <span>Include Tax (7%)</span>
+            <label class="switch" for="tax-toggle">
+              <input type="checkbox" id="tax-toggle" aria-label="Include tax in calculation">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Share Section -->
+          <div class="share-section">
+            <button type="button" class="btn btn-secondary btn-share" id="btn-share-link">
+              🔗 Share / Save Quote Link
+            </button>
+            <div class="copied-toast" id="share-toast">✓ Shareable link copied to clipboard!</div>
+          </div>
+
+        </div>
+
+        <div id="result-unconfigured" class="unconfigured-notice" style="display: none;">
+          <div>ℹ️</div>
+          <p>Please configure the project steps on the left to see estimates.</p>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/pricing.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
